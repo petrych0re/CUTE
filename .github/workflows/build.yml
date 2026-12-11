@@ -1,0 +1,21 @@
+name: Build Windows x64
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -S . -B build -A x64
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: CUTE-Windows-x64
+          path: build/Release/OverlayDemo.exe
+          if-no-files-found: error
